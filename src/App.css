@@ -1,0 +1,641 @@
+:root {
+  --bg-page: #f1f2f3;
+  --surface: #ffffff;
+  --band: #eaedee;
+  --line: #d6dbde;
+  --line-soft: #e6e9ec;
+  --ink: #111827;
+  --link-blue: #1b3a6b;
+  --green: #0c7c4e;
+  --fab-green: #3f925b;
+  --navy: #1b2538;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ---------------- Top Header ---------------- */
+.site-header {
+  background: #ffffff;
+  height: 54px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.header-brand-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-brand-left {
+  display: flex;
+  align-items: center;
+}
+
+.top-hrsd-star {
+  height: 38px;
+  object-fit: contain;
+}
+
+.top-ajeer-logo {
+  height: 36px;
+  object-fit: contain;
+}
+
+.hrsd-top__text {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 8px;
+  font-weight: 700;
+  color: #166558;
+  line-height: 1.25;
+}
+
+/* ---------------- Main Card Container ---------------- */
+.verify {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 26px 46px;
+  flex: 1;
+}
+
+.verify__card {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  padding: 24px 28px 34px;
+}
+
+/* ---------------- Card Header Layout (Desktop) ---------------- */
+.card-head {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  flex-direction: row; /* dir="rtl" ہونے کی وجہ سے اب پہلا ڈبہ دائیں اور آخری بائیں جائے گا */
+}
+
+.card-head__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 18px;
+  text-align: center;
+}
+
+.card-head__cell--brand {
+  flex: 0 0 36%;
+  order: 1;
+}
+
+.card-head__cell--title {
+  flex: 1 1 41%;
+  order: 2;
+}
+
+.card-head__cell--status {
+  flex: 0 0 23%;
+  order: 3;
+}
+
+.card-head__cell + .card-head__cell {
+  border-inline-start: 1px solid var(--line);
+}
+
+/* Brand Lockup: RTL میں پہلے أجير، پھر اسٹار، پھر ٹیکسٹ */
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+  flex-direction: row;
+}
+
+.brand-ajeer-img {
+  height: 58px;
+  object-fit: contain;
+}
+
+.brand-star-img {
+  height: 68px;
+  object-fit: contain;
+}
+
+.hrsd-text-block {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 700;
+  color: #166558;
+  line-height: 1.35;
+}
+
+.card-head__title {
+  font-size: 25px;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.status-ok {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.card-note {
+  text-align: center;
+  padding: 34px 16px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #2d343d;
+}
+
+/* ---------------- Details Table ---------------- */
+.details {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.details th,
+.details td {
+  border: 1px solid var(--line);
+  padding: 13px 18px;
+  vertical-align: middle;
+}
+
+.details__band {
+  background: var(--band);
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  padding: 13px 18px;
+}
+
+.details__label {
+  background: var(--band);
+  width: 24%;
+  text-align: right;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #3f4650;
+}
+
+.details__value {
+  background: #ffffff;
+  width: 26%;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.ltr-val {
+  direction: ltr;
+  display: inline-block;
+}
+
+/* ---------------- Floating Chat Button (FAB) ---------------- */
+.fab {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--fab-green);
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  z-index: 999;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.fab:hover {
+  transform: scale(1.04);
+  background-color: #357d4d;
+}
+
+/* ---------------- Site Footer ---------------- */
+.site-footer {
+  background: #ffffff;
+  border-top: 1px solid var(--line-soft);
+  margin-top: auto;
+}
+
+.site-footer__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 36px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-cols {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.footer-col__title {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1b2538;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 2;
+}
+
+.footer-col a:hover {
+  color: var(--green);
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.footer-social a {
+  color: #1b2538;
+  display: inline-flex;
+}
+
+.footer-logos {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.footer-logos__group-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.footer-hrsd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-hrsd__star {
+  height: 44px;
+  object-fit: contain;
+}
+
+.footer-hrsd__text {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 700;
+  color: #166558;
+  line-height: 1.3;
+}
+
+.footer-takamol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.footer-takamol__ar {
+  font-size: 23px;
+  font-weight: 800;
+  color: #2e2466;
+  letter-spacing: -0.5px;
+}
+
+.footer-takamol__en {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #2e2466;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.footer-tamkeen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-tamkeen__text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.footer-tamkeen__dev {
+  font-size: 6px;
+  color: #6b7280;
+}
+
+.footer-tamkeen__ar {
+  font-size: 10px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.footer-tamkeen__en {
+  font-size: 7.5px;
+  color: #6b7280;
+}
+
+.footer-divider {
+  width: 1px;
+  height: 42px;
+  background-color: var(--line);
+}
+
+.footer-dga-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-dga-reg {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.footer-dga {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-dga__labels {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.footer-dga__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+.footer-dga__ar {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #1f2937;
+  text-align: right;
+}
+
+.footer-dga__en {
+  font-size: 7.5px;
+  font-weight: 600;
+  color: #374151;
+  text-align: left;
+}
+
+/* ---------------- Mobile Responsive ---------------- */
+@media (max-width: 960px) {
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 18px 20px;
+  }
+
+  .footer-cols {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 22px;
+  }
+
+  .footer-logos {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    gap: 10px;
+  }
+
+  .footer-logos__group-right {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .footer-hrsd__star {
+    height: 48px;
+  }
+
+  .footer-hrsd__text {
+    font-size: 11px;
+  }
+
+  .footer-takamol__ar {
+    font-size: 26px;
+  }
+
+  .footer-takamol__en {
+    font-size: 9.5px;
+  }
+
+  .footer-tamkeen {
+    display: none;
+  }
+
+  .footer-divider {
+    height: 85px;
+  }
+
+  .footer-dga-wrap {
+    flex: 1;
+    justify-content: center;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    height: 50px;
+    padding: 0 12px;
+  }
+
+  .top-hrsd-star {
+    height: 36px;
+  }
+
+  .top-ajeer-logo {
+    height: 34px;
+  }
+
+  .verify {
+    padding: 12px 6px 26px;
+  }
+
+  .verify__card {
+    padding: 10px 10px 18px;
+    border-radius: 0;
+  }
+
+  .card-head {
+    flex-direction: column;
+  }
+
+  .card-head__cell--brand {
+    order: 1;
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 22px 14px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card-head__cell--title {
+    order: 2;
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 20px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card-head__cell--status {
+    order: 3;
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 18px 14px;
+  }
+
+  .card-head__cell + .card-head__cell {
+    border-inline-start: none;
+  }
+
+  .brand-lockup {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-ajeer-img {
+    height: 54px;
+  }
+
+  .brand-star-img {
+    height: 56px;
+  }
+
+  .hrsd-text-block {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .card-head__title {
+    font-size: 22px;
+    white-space: normal;
+  }
+
+  .status-ok {
+    font-size: 18px;
+  }
+
+  .card-note {
+    padding: 24px 12px 24px;
+    font-size: 14px;
+  }
+
+  .details,
+  .details tbody,
+  .details tr,
+  .details th,
+  .details td {
+    display: block;
+    width: 100%;
+    max-width: none;
+  }
+
+  .details th,
+  .details td {
+    border: 1px solid var(--line);
+    margin-top: -1px;
+    text-align: right;
+    padding: 14px 18px;
+  }
+
+  .details__band {
+    background: var(--band);
+    font-size: 17px;
+    font-weight: 700;
+    padding: 14px 18px;
+    text-align: right;
+  }
+
+  .details__label {
+    background: var(--band);
+    font-size: 15px;
+    color: #3f4650;
+    font-weight: 500;
+  }
+
+  .details__value {
+    background: #ffffff;
+    font-size: 16.5px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .fab {
+    left: 14px;
+    bottom: 24px;
+    width: 74px;
+    height: 74px;
+  }
+}
+
+
